@@ -3,7 +3,7 @@ for (const button of document.querySelectorAll(".js-rsvp")) {
   if (CONFIG.formUrl) {
     button.href = CONFIG.formUrl;
   } else {
-    button.innerHTML = '<span lang="de">Anmeldung folgt bald</span><span lang="en">RSVP opens soon</span>';
+    button.innerHTML = '<span lang="de">Rückmeldung folgt bald</span><span lang="en">Responses open soon</span>';
     button.setAttribute("aria-disabled", "true");
   }
 }
@@ -31,7 +31,7 @@ const toggle = document.getElementById("lang-toggle");
 
 function setLanguage(lang) {
   document.documentElement.lang = lang;
-  document.title = `${lang === "de" ? "Liebesfest" : "Lovefest"} Jasmin & Georg`;
+  document.title = `${lang === "de" ? "Liebesfest" : "Love Feast"} Jasmin & Georg`;
   toggle.textContent = lang === "de" ? "EN" : "DE";
   toggle.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch wechseln");
   showCountdown(lang);
