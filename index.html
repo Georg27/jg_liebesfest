@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bittet Suchmaschinen, die Seite nicht aufzulisten. Sie bleibt trotzdem für alle mit dem Link sichtbar. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Unsere Hochzeit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Alle Texte in [eckigen Klammern] ersetzen. -->
+  <header class="hero">
+    <p class="kicker">Wir heiraten</p>
+    <h1>[Name] &amp; [Name]</h1>
+    <p class="date">[Datum] · [Ort]</p>
+    <p id="countdown" class="countdown" hidden></p>
+    <a class="button js-rsvp" target="_blank" rel="noopener">Jetzt anmelden</a>
+    <p class="hint">Bitte meldet euch bis zum [Datum] an.</p>
+  </header>
+
+  <nav aria-label="Seitennavigation">
+    <a href="#ablauf">Ablauf</a>
+    <a href="#anfahrt">Anfahrt</a>
+    <a href="#infos">Gut zu wissen</a>
+  </nav>
+
+  <main>
+    <section id="ablauf">
+      <h2>Ablauf</h2>
+      <dl class="timeline">
+        <div><dt>14:00</dt><dd><strong>Trauung</strong><br>[Kirche / Standesamt]</dd></div>
+        <div><dt>15:30</dt><dd><strong>Sektempfang</strong><br>[Ort]</dd></div>
+        <div><dt>18:00</dt><dd><strong>Abendessen</strong><br>[Location]</dd></div>
+        <div><dt>21:00</dt><dd><strong>Party</strong><br>Tanzen bis in die Nacht</dd></div>
+      </dl>
+    </section>
+
+    <section id="anfahrt">
+      <h2>Anfahrt</h2>
+      <p>[Name der Location]<br>[Straße und Hausnummer]<br>[PLZ Ort]</p>
+      <p>[Hinweise zu Parken, Bahn, Shuttle]</p>
+    </section>
+
+    <section id="infos">
+      <h2>Gut zu wissen</h2>
+      <h3>Dresscode</h3>
+      <p>[z. B. festlich-sommerlich]</p>
+      <h3>Geschenke</h3>
+      <p>[Eure Wünsche]</p>
+      <h3>Übernachtung</h3>
+      <p>[Hotels in der Nähe]</p>
+    </section>
+
+    <section class="cta">
+      <h2>Seid ihr dabei?</h2>
+      <a class="button js-rsvp" target="_blank" rel="noopener">Jetzt anmelden</a>
+    </section>
+  </main>
+
+  <footer>Wir freuen uns auf euch!</footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
