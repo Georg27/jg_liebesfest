@@ -5,5 +5,5 @@ const CONFIG = {
 
   // Beginn der Feier im Format JJJJ-MM-TTThh:mm, z. B. "2027-06-19T14:00"
   // Leer lassen, um den Countdown auszublenden.
-  weddingDate: "",
+  weddingDate: "2027-12-04T00:00",
 };

@@ -2,65 +2,107 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- Bittet Suchmaschinen, die Seite nicht aufzulisten. Sie bleibt trotzdem für alle mit dem Link sichtbar. -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Unsere Hochzeit</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#14171a">
+  <title>Liebesfest Jasmin &amp; Georg</title>
+  <!-- Vorschau beim Teilen, z. B. in Messengern -->
+  <meta property="og:title" content="Liebesfest Jasmin &amp; Georg">
+  <meta property="og:description" content="04.12.2027">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Alle Texte in [eckigen Klammern] ersetzen. -->
-  <header class="hero">
-    <p class="kicker">Wir heiraten</p>
-    <h1>[Name] &amp; [Name]</h1>
-    <p class="date">[Datum] · [Ort]</p>
-    <p id="countdown" class="countdown" hidden></p>
-    <a class="button js-rsvp" target="_blank" rel="noopener">Jetzt anmelden</a>
-    <p class="hint">Bitte meldet euch bis zum [Datum] an.</p>
-  </header>
+  <!--
+    Jeder Text steht zweimal da: lang="de" und lang="en". Immer beide anpassen.
+    Offen sind noch XXX (Ort) und alles in [eckigen Klammern].
+  -->
+  <div class="topbar">
+    <nav aria-label="Navigation">
+      <a href="#ablauf"><span lang="de">Ablauf</span><span lang="en">Schedule</span></a>
+      <a href="#anfahrt"><span lang="de">Anfahrt</span><span lang="en">Directions</span></a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <button type="button" id="lang-toggle" class="lang-toggle">EN</button>
+  </div>
 
-  <nav aria-label="Seitennavigation">
-    <a href="#ablauf">Ablauf</a>
-    <a href="#anfahrt">Anfahrt</a>
-    <a href="#infos">Gut zu wissen</a>
-  </nav>
+  <header class="hero">
+    <p class="kicker"><span lang="de">Liebesfest</span><span lang="en">Lovefest</span></p>
+    <h1>Jasmin &amp; Georg</h1>
+    <p class="date">
+      <span lang="de">04.12.2027</span><span lang="en">4 December 2027</span><br>
+      XXX
+    </p>
+    <p id="countdown" class="countdown" hidden></p>
+    <a class="button js-rsvp" target="_blank" rel="noopener"><span lang="de">Jetzt anmelden</span><span lang="en">RSVP now</span></a>
+    <p class="hint">
+      <span lang="de">Bitte meldet euch bis zum [Datum] an.</span>
+      <span lang="en">Please reply by [date].</span>
+    </p>
+  </header>
 
   <main>
     <section id="ablauf">
-      <h2>Ablauf</h2>
+      <h2><span lang="de">Ablauf</span><span lang="en">Schedule</span></h2>
       <dl class="timeline">
-        <div><dt>14:00</dt><dd><strong>Trauung</strong><br>[Kirche / Standesamt]</dd></div>
-        <div><dt>15:30</dt><dd><strong>Sektempfang</strong><br>[Ort]</dd></div>
-        <div><dt>18:00</dt><dd><strong>Abendessen</strong><br>[Location]</dd></div>
-        <div><dt>21:00</dt><dd><strong>Party</strong><br>Tanzen bis in die Nacht</dd></div>
+        <div>
+          <dt>14:00</dt>
+          <dd><strong><span lang="de">Trauung</span><span lang="en">Ceremony</span></strong><br>XXX</dd>
+        </div>
+        <div>
+          <dt>15:30</dt>
+          <dd><strong><span lang="de">Sektempfang</span><span lang="en">Drinks reception</span></strong><br>XXX</dd>
+        </div>
+        <div>
+          <dt>18:00</dt>
+          <dd><strong><span lang="de">Abendessen</span><span lang="en">Dinner</span></strong><br>XXX</dd>
+        </div>
+        <div>
+          <dt>21:00</dt>
+          <dd><strong>Party</strong><br><span lang="de">Tanzen bis in die Nacht</span><span lang="en">Dancing into the night</span></dd>
+        </div>
       </dl>
     </section>
 
     <section id="anfahrt">
-      <h2>Anfahrt</h2>
-      <p>[Name der Location]<br>[Straße und Hausnummer]<br>[PLZ Ort]</p>
-      <p>[Hinweise zu Parken, Bahn, Shuttle]</p>
+      <h2><span lang="de">Anfahrt</span><span lang="en">Directions</span></h2>
+      <p>XXX</p>
+      <p>
+        <span lang="de">[Hinweise zu Parken, Bahn, Shuttle]</span>
+        <span lang="en">[Parking, train and shuttle information]</span>
+      </p>
     </section>
 
     <section id="infos">
-      <h2>Gut zu wissen</h2>
+      <h2><span lang="de">Gut zu wissen</span><span lang="en">Good to know</span></h2>
       <h3>Dresscode</h3>
-      <p>[z. B. festlich-sommerlich]</p>
-      <h3>Geschenke</h3>
-      <p>[Eure Wünsche]</p>
-      <h3>Übernachtung</h3>
-      <p>[Hotels in der Nähe]</p>
+      <p><span lang="de">[z. B. festlich]</span><span lang="en">[e.g. formal]</span></p>
+      <h3><span lang="de">Geschenke</span><span lang="en">Gifts</span></h3>
+      <p><span lang="de">[Eure Wünsche]</span><span lang="en">[Your wishes]</span></p>
+      <h3><span lang="de">Übernachtung</span><span lang="en">Accommodation</span></h3>
+      <p><span lang="de">[Hotels in der Nähe]</span><span lang="en">[Hotels nearby]</span></p>
     </section>
 
-    <section class="cta">
-      <h2>Seid ihr dabei?</h2>
-      <a class="button js-rsvp" target="_blank" rel="noopener">Jetzt anmelden</a>
+    <section id="anmeldung">
+      <h2><span lang="de">Seid ihr dabei?</span><span lang="en">Will you join us?</span></h2>
+      <a class="button js-rsvp" target="_blank" rel="noopener"><span lang="de">Jetzt anmelden</span><span lang="en">RSVP now</span></a>
     </section>
   </main>
 
-  <footer>Wir freuen uns auf euch!</footer>
+  <footer>
+    <span lang="de">Wir freuen uns auf euch!</span>
+    <span lang="en">We look forward to seeing you!</span>
+    <br>
+    <button type="button" id="snail-parade" class="parade-button">
+      <span lang="de">Nicht drücken 🐌</span><span lang="en">Don't press 🐌</span>
+    </button>
+  </footer>
 
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="snails.js"></script>
 </body>
 </html>
