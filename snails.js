@@ -193,3 +193,69 @@ paradeButton.addEventListener("click", () => {
     }, 1500);
   });
 });
+
+// Rückmeldung: erst kriechen Schnecken aus dem Button, dann öffnet sich das Formular.
+const BURST_TIME = 2000;
+let burstStage = null;
+let burstTimer = null;
+
+function burst(button) {
+  const box = button.getBoundingClientRect();
+  const startX = box.left + box.width / 2;
+  const startY = box.top + window.scrollY + box.height / 2;
+  const screenWidth = document.documentElement.clientWidth;
+
+  burstStage = document.createElement("div");
+  burstStage.className = "parade";
+  burstStage.setAttribute("aria-hidden", "true");
+  burstStage.style.height = `${document.documentElement.scrollHeight}px`;
+  document.body.append(burstStage);
+
+  randomSnails().slice(0, 12).forEach((config, i) => {
+    const width = Math.min(config.width, 52);
+    const snail = drawSnail({ ...config, width });
+    burstStage.append(snail);
+    const height = snail.offsetHeight;
+
+    // Rundherum verteilt: vom Rand des Buttons langsam ein Stück nach außen
+    const direction = (i / 12) * 2 * Math.PI + random(-0.2, 0.2);
+    const distance = random(70, 120);
+    const fromX = startX + Math.cos(direction) * box.width * 0.3;
+    const fromY = startY + Math.sin(direction) * box.height * 0.3;
+    const toX = Math.min(screenWidth - 30, Math.max(30, fromX + Math.cos(direction) * distance));
+    const toY = fromY + Math.sin(direction) * distance;
+
+    const { keyframes } = path([[fromX, fromY], [toX, toY]], width, height, toX < fromX);
+    // nacheinander loskriechen
+    const delay = random(0, 500);
+    const timing = { delay, fill: "both" };
+    snail.animate(keyframes, { ...timing, duration: BURST_TIME - delay });
+    snail.firstElementChild.animate(
+      [{ transform: "scale(0)" }, { transform: "scale(1)" }],
+      { ...timing, duration: 500 },
+    );
+  });
+}
+
+function resetBurst() {
+  clearTimeout(burstTimer);
+  burstStage?.remove();
+  burstStage = null;
+}
+
+for (const button of document.querySelectorAll(".js-rsvp")) {
+  button.addEventListener("click", (event) => {
+    // Ohne Link, mit Strg/Cmd-Klick oder bei "weniger Bewegung" verhält sich der Button normal.
+    if (!CONFIG.formUrl || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    event.preventDefault();
+    if (burstStage) return;
+    burst(button);
+    // Im selben Tab öffnen: ein verzögertes neues Fenster würde als Pop-up blockiert.
+    burstTimer = setTimeout(() => { location.href = CONFIG.formUrl; }, BURST_TIME);
+  });
+}
+
+// Nach "Zurück" aus dem Formular wieder aufräumen
+window.addEventListener("pageshow", resetBurst);
