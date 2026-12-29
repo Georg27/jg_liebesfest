@@ -156,3 +156,144 @@ footer { padding: 2rem 1rem calc(2rem + env(safe-area-inset-bottom)); color: var
 @keyframes float-away {
   to { transform: translateY(-3rem) scale(1.4); opacity: 0; }
 }
+
+/* Katze: fester Schlafplatz unten links, lässt alle Berührungen durch */
+.cat {
+  position: fixed;
+  left: max(0.5rem, env(safe-area-inset-left));
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+  width: 72px;
+  height: 60px;
+  z-index: 20;
+  line-height: 0;
+  pointer-events: none;
+}
+.cat svg { display: block; overflow: visible; transform-origin: bottom; }
+.cat.is-asleep .cat-awake,
+.cat:not(.is-asleep) .cat-asleep,
+.cat:not(.is-asleep) .cat-zzz { display: none; }
+.cat.is-asleep svg { animation: breathe 3s ease-in-out infinite; }
+.cat-zzz span {
+  position: absolute;
+  top: 0.6rem;
+  left: 3.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1;
+  opacity: 0;
+  animation: snore 3s linear infinite;
+}
+.cat-zzz span:nth-child(2) { animation-delay: 1s; }
+.cat-zzz span:nth-child(3) { animation-delay: 2s; }
+
+@keyframes breathe {
+  50% { transform: scale(1.02, 1.07); }
+}
+@keyframes snore {
+  20% { opacity: 1; }
+  to { transform: translate(0.8rem, -1.8rem) scale(1.3); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat.is-asleep svg, .cat-zzz span { animation: none; }
+  .cat-zzz span:first-child { opacity: 1; }
+}
+
+/* Wollknäuel: die Mitte der Kugel liegt auf der angetippten Stelle */
+.yarn { position: fixed; z-index: 19; width: 0; height: 0; pointer-events: none; }
+.yarn[hidden] { display: none; }
+.yarn svg { position: absolute; top: -14px; left: -14px; display: block; overflow: visible; }
+.cat.is-playing .cat-paw {
+  transform-origin: 49px 43px;
+  animation: paw 0.5s ease-in-out infinite alternate;
+}
+@keyframes paw {
+  to { transform: rotate(-65deg); }
+}
+
+/* Blumen im Ablauf */
+#ablauf { position: relative; }
+.flowers { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; line-height: 0; pointer-events: none; }
+.vine {
+  fill: none;
+  stroke: #5f8252;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: grow-vine linear both paused;
+}
+.bud { animation: bloom ease-out both paused; }
+.curl { fill: none; stroke: #5f8252; stroke-width: 1.3; stroke-linecap: round; }
+#ablauf.is-growing .vine,
+#ablauf.is-growing .bud { animation-play-state: running; }
+#ablauf .flowers.done * { animation: none; }
+
+@keyframes grow-vine {
+  from { stroke-dashoffset: 1; visibility: hidden; }
+  1% { visibility: visible; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes bloom {
+  from { transform: scale(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ablauf .flowers * { animation: none; }
+}
+
+/* Reise ins All beim Tippen auf die Namen */
+.hero h1 { position: relative; z-index: 6; width: fit-content; margin-inline: auto; cursor: pointer; }
+.hero h1.in-show { z-index: 26; }
+.sprouts { position: fixed; inset: 0; z-index: 25; overflow: hidden; line-height: 0; pointer-events: none; }
+.sprout-vine {
+  fill: none;
+  stroke: #5f8252;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: grow-vine ease-out both;
+}
+.sprout-bud { animation: bloom 1.5s ease-out both; }
+.sprouts.puff svg { animation: puff 0.9s ease-out forwards; }
+@keyframes puff {
+  to { opacity: 0; filter: blur(8px) brightness(2.5); }
+}
+.hero h1.wiggle { animation: wiggle 0.8s ease-in-out 2; }
+@keyframes wiggle {
+  20%, 60% { transform: rotate(-2.5deg) scale(1.03); }
+  40%, 80% { transform: rotate(2.5deg) scale(1.03); }
+}
+.amp { position: relative; display: inline-block; transition: color 0.4s; }
+.amp.is-flower { color: transparent; }
+.amp-flower { position: absolute; top: 50%; left: 50%; width: 0; height: 0; line-height: 0; }
+.amp-flower svg { position: absolute; top: -0.45em; left: -0.45em; width: 0.9em; height: 0.9em; overflow: visible; }
+.amp-flower i { position: absolute; top: -2px; left: -2px; width: 4px; height: 4px; border-radius: 50%; }
+
+.cosmos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
+.cosmos.is-space { pointer-events: auto; touch-action: none; cursor: pointer; }
+
+/* Nachthimmel bei "Gut zu wissen" */
+#infos { position: relative; isolation: isolate; background: linear-gradient(#070b1c, #141c3a); }
+.nightsky { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.sickle { position: absolute; top: 1rem; right: 1rem; filter: drop-shadow(0 0 8px rgba(246, 236, 196, 0.6)); }
+.star { position: absolute; border-radius: 50%; background: #fff; opacity: 0.7; animation: twinkle ease-in-out infinite; }
+/* ein paar größere Sterne mit vier Zacken */
+.star.sparkle {
+  border-radius: 0;
+  background: #f6ecc4;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.comet {
+  position: absolute;
+  width: 70px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff);
+  transform-origin: left center;
+}
+@keyframes twinkle {
+  50% { opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; }
+}
